@@ -1,302 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Stylish Calculator</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    :root {
-      --smoky-black: #100c08;
-      --bone: #e3dac9;
-      --floral-white: #fffaf0;
-      --accent: #a8927d; /* Warm neutral accent */
-      --accent-hover: #bfae8f;
-      --key-bg: #2f2a25;
-      --key-fg: var(--bone);
-      --screen-bg: var(--smoky-black);
-      --error: #ff6f61;
-      --action-bg: #5a5045cc;
-      --action-bg-hover: #7a705acc;
-      --equals-bg-start: #a8927d;
-      --equals-bg-end: #bfae8f;
-      --equals-active-start: #bfae8f;
-      --equals-active-end: #d6c7ab;
-    }
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, var(--smoky-black) 0%, #2a2420 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--bone);
-      margin: 0;
-      padding: 0;
-    }
-    .calculator {
-      background: var(--screen-bg);
-      box-shadow: 0 6px 32px #000000bb, 0 2px 8px #2e2e1fbb;
-      border-radius: 24px;
-      padding: 2rem 1.5rem;
-      width: 350px;
-      max-width: 90vw;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      animation: fadeIn 1s ease;
-    }
-    @keyframes fadeIn {
-      from { transform: scale(0.85) translateY(50px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .screen {
-      background: var(--screen-bg);
-      color: var(--floral-white);
-      font-size: 2.3rem;
-      padding: 1.1rem 1rem;
-      border-radius: 12px;
-      margin-bottom: 0.7rem;
-      min-height: 54px;
-      word-break: break-all;
-      text-align: right;
-      letter-spacing: 1px;
-      position: relative;
-      box-shadow: inset 0 2px 6px #000000cc;
-      overflow-x: auto;
-      transition: color 0.15s, background 0.2s;
-    }
-    .screen.error {
-      color: var(--error);
-      animation: shake 0.25s;
-      background: #33000022;
-    }
-    @keyframes shake {
-      0% { transform: translateX(-4px); }
-      20% { transform: translateX(6px); }
-      40% { transform: translateX(-8px); }
-      60% { transform: translateX(5px); }
-      80% { transform: translateX(-3px); }
-      100% { transform: translateX(0); }
-    }
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dark Theme Quiz Game</title>
+<style>
+  :root {
+    --bg: #121212;
+    --card-bg: #1E1E1E;
+    --text-primary: #FFFFFF;
+    --accent-purple: #BB86FC;
+    --accent-teal: #03DAC6;
+    --error-red: #CF6679;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  #quiz-container {
+    background: var(--card-bg);
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 0 15px var(--accent-purple);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  h1, h2 {
+    margin: 0 0 1rem 0;
+    color: var(--accent-purple);
+  }
+  .question-text {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  label {
+    cursor: pointer;
+    position: relative;
+    padding-left: 2.4rem;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+  }
+  /* Radio styles */
+  input[type="radio"], input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+  }
+  /* Custom controls */
+  label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-purple);
+    background: transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  input[type="checkbox"] + label::before {
+    border-radius: 4px;
+  }
+  input[type="radio"]:checked + label::before,
+  input[type="checkbox"]:checked + label::before {
+    background-color: var(--accent-purple);
+    border-color: var(--accent-purple);
+  }
+  /* Fill in the blank input */
+  .fill-blank-input {
+    background: transparent;
+    border: 2px solid var(--accent-purple);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    width: 100%;
+    font-size: 1rem;
+    color: var(--text-primary);
+    outline-offset: 2px;
+  }
+  .fill-blank-input:focus {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 8px var(--accent-teal);
+  }
+  button {
+    background: var(--accent-purple);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    align-self: flex-end;
+    box-shadow: 0 0 10px var(--accent-purple);
+  }
+  button:disabled {
+    background: #4a3a6a;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  #scoreboard {
+    text-align: center;
+  }
+  #scoreboard h2 {
+    margin-bottom: 0.5rem;
+  }
+  #scoreboard p {
+    font-size: 1.1rem;
+  }
+  .info-text {
+    font-size: 0.9rem;
+    color: var(--accent-teal);
+    margin-bottom: -0.7rem;
+  }
+  @media (max-width: 480px) {
+    #quiz-container {
+      padding: 1.2rem 1rem;
     }
     button {
-      background: var(--key-bg);
-      color: var(--key-fg);
-      border: none;
-      border-radius: 12px;
-      font-size: 1.5rem;
-      padding: 18px 0;
-      box-shadow: 0 2px 6px #000000cc;
-      transition: background 0.18s, transform 0.1s;
-      cursor: pointer;
-      outline: none;
-      font-weight: 600;
-      user-select: none;
-      position: relative;
-      z-index: 2;
+      width: 100%;
+      align-self: stretch;
     }
-    button:active {
-      background: var(--accent);
-      color: var(--floral-white);
-      transform: scale(0.95);
-      box-shadow: none;
-    }
-    button.operator {
-      background: var(--accent);
-      color: var(--floral-white);
-      font-weight: 700;
-      transition: background 0.2s;
-    }
-    button.operator:hover,
-    button.operator:focus {
-      background: var(--accent-hover);
-    }
-    button.action {
-      background: var(--action-bg);
-      color: var(--bone);
-      font-size: 1.2rem;
-      font-weight: 700;
-      transition: background 0.2s;
-    }
-    button.action:hover,
-    button.action:focus {
-      background: var(--action-bg-hover);
-    }
-    button.equals {
-      grid-column: span 2;
-      background: linear-gradient(90deg, var(--equals-bg-start) 80%, var(--equals-bg-end) 100%);
-      color: var(--floral-white);
-      font-size: 1.8rem;
-      font-weight: 700;
-      box-shadow: 0 4px 16px #5b4c3e55;
-      transition: background 0.2s;
-    }
-    button.equals:active {
-      background: linear-gradient(90deg, var(--equals-active-start) 80%, var(--equals-active-end) 100%);
-    }
-    @media (max-width: 480px) {
-      .calculator {
-        padding: 1.2rem 0.3rem;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <div class="calculator" tabindex="0" aria-label="Calculator">
-    <div class="screen" id="screen" aria-live="polite" aria-label="Calculator display">0</div>
-    <div class="buttons" role="group" aria-label="Calculator buttons">
-      <button class="action" data-action="clear" tabindex="1">C</button>
-      <button class="action" data-action="back" tabindex="2">⌫</button>
-      <button class="operator" data-value="%" tabindex="3">%</button>
-      <button class="operator" data-value="/" tabindex="4">÷</button>
-      <button data-value="7" tabindex="5">7</button>
-      <button data-value="8" tabindex="6">8</button>
-      <button data-value="9" tabindex="7">9</button>
-      <button class="operator" data-value="*" tabindex="8">×</button>
-      <button data-value="4" tabindex="9">4</button>
-      <button data-value="5" tabindex="10">5</button>
-      <button data-value="6" tabindex="11">6</button>
-      <button class="operator" data-value="-" tabindex="12">−</button>
-      <button data-value="1" tabindex="13">1</button>
-      <button data-value="2" tabindex="14">2</button>
-      <button data-value="3" tabindex="15">3</button>
-      <button class="operator" data-value="+" tabindex="16">+</button>
-      <button data-value="0" tabindex="17">0</button>
-      <button data-value="." tabindex="18">.</button>
-      <button class="equals" data-action="equals" tabindex="19">=</button>
-    </div>
-  </div>
-  <script>
-    const screen = document.getElementById('screen');
-    const buttons = document.querySelectorAll('.buttons button');
-    const calculator = document.querySelector('.calculator');
-    let currentInput = '';
-    let lastResult = '';
-    let errorTimeout;
 
-    function updateScreen(text, isError = false) {
-      screen.textContent = text;
-      if (isError) {
-        screen.classList.add('error');
-        clearTimeout(errorTimeout);
-        errorTimeout = setTimeout(() => screen.classList.remove('error'), 700);
-      } else {
-        screen.classList.remove('error');
-      }
+<div id="quiz-container" aria-live="polite" aria-atomic="true" role="region">
+  <h1>Interactive Quiz</h1>
+  <div id="question-area" tabindex="0"></div>
+  <button id="next-btn" disabled aria-disabled="true" aria-label="Next question">Next</button>
+  <div id="scoreboard" role="alert" style="display:none;"></div>
+</div>
+
+<script>
+(() => {
+  const questions = [
+    {
+      type: 'single', // single select question
+      question: "What is the capital of France?",
+      options: ["Paris", "London", "Berlin", "Madrid"],
+      correct: ["Paris"],
+    },
+    {
+      type: 'multi',  // multi-select question
+      question: "Select the prime numbers:",
+      options: ["2", "3", "4", "5"],
+      correct: ["2", "3", "5"],
+    },
+    {
+      type: 'fill',  // fill in the blank (case insensitive)
+      question: "Fill in the blank: The chemical symbol for water is ______.",
+      correct: ["h2o"],
+      caseSensitive: false,
+      placeholder: "Type your answer here"
+    },
+    {
+      type: 'single',
+      question: "Which language runs in a web browser?",
+      options: ["Python", "Java", "C++", "JavaScript"],
+      correct: ["JavaScript"],
+    },
+    {
+      type: 'multi',
+      question: "Select all colors in the rainbow:",
+      options: ["Red", "Black", "Blue", "Gray", "Yellow"],
+      correct: ["Red", "Blue", "Yellow"]
     }
+  ];
 
-    function safeEval(expr) {
-      try {
-        expr = expr.replace(/%/g, '/100');
-        if (/[^0-9+\-*/%.() ]/.test(expr)) {
-          throw new Error('Invalid character');
-        }
-        let result = Function('"use strict";return (' + expr + ")")();
-        result = Math.round((result + Number.EPSILON) * 1e10) / 1e10;
-        return result;
-      } catch {
-        throw new Error('Invalid expression!');
-      }
-    }
+  const questionArea = document.getElementById('question-area');
+  const nextBtn = document.getElementById('next-btn');
+  const scoreboard = document.getElementById('scoreboard');
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        handleButtonClick(btn);
+  let currentIndex = 0;
+  let score = 0;
+
+  // Track answers selected or typed
+  let userAnswers = [];
+
+  function renderQuestion() {
+    nextBtn.disabled = true;
+    nextBtn.setAttribute('aria-disabled', 'true');
+    userAnswers = [];
+
+    const q = questions[currentIndex];
+    questionArea.innerHTML = '';
+
+    const questionTitle = document.createElement('div');
+    questionTitle.className = 'question-text';
+    questionTitle.textContent = `Q${currentIndex + 1}. ${q.question}`;
+    questionArea.appendChild(questionTitle);
+
+    if (q.type === 'single' || q.type === 'multi') {
+      const optionsContainer = document.createElement('div');
+      optionsContainer.className = 'options';
+
+      q.options.forEach((option, i) => {
+        const optionId = `q${currentIndex}_opt${i}`;
+        const input = document.createElement('input');
+        input.type = q.type === 'single' ? 'radio' : 'checkbox';
+        input.name = 'answer';
+        input.id = optionId;
+        input.value = option;
+
+        input.addEventListener('change', () => {
+          if (q.type === 'single') {
+            userAnswers = [input.value];
+            nextBtn.disabled = false;
+            nextBtn.setAttribute('aria-disabled', 'false');
+          } else {
+            const checkedOptions = [...optionsContainer.querySelectorAll('input[type="checkbox"]:checked')];
+            userAnswers = checkedOptions.map(el => el.value);
+            nextBtn.disabled = userAnswers.length === 0;
+            nextBtn.setAttribute('aria-disabled', nextBtn.disabled.toString());
+          }
+        });
+
+        const label = document.createElement('label');
+        label.htmlFor = optionId;
+        label.textContent = option;
+
+        optionsContainer.appendChild(input);
+        optionsContainer.appendChild(label);
       });
+      questionArea.appendChild(optionsContainer);
+    }
+    else if (q.type === 'fill') {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'fill-blank-input';
+      input.placeholder = q.placeholder || '';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('aria-label', 'Fill in your answer');
+
+      input.addEventListener('input', () => {
+        userAnswers = [input.value.trim()];
+        nextBtn.disabled = userAnswers[0] === '';
+        nextBtn.setAttribute('aria-disabled', nextBtn.disabled.toString());
+      });
+      questionArea.appendChild(input);
+      input.focus();
+    }
+
+    // Focus question area for accessibility
+    questionArea.focus();
+  }
+
+  function checkAnswer() {
+    const q = questions[currentIndex];
+    if (q.type === 'fill') {
+      let answer = userAnswers[0] || '';
+      if (!q.caseSensitive) answer = answer.toLowerCase();
+      const correctAnswers = q.correct.map(ans => q.caseSensitive ? ans : ans.toLowerCase());
+      return correctAnswers.includes(answer);
+    }
+    else if (q.type === 'single' || q.type === 'multi') {
+      const correctSet = new Set(q.correct);
+      const userSet = new Set(userAnswers);
+      if (q.correct.length !== userAnswers.length) return false;
+      for (let ans of userSet) {
+        if (!correctSet.has(ans)) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function showScore() {
+    questionArea.innerHTML = '';
+    nextBtn.style.display = 'none';
+    scoreboard.style.display = 'block';
+    scoreboard.innerHTML = `
+      <h2>Your Score</h2>
+      <p>${score} out of ${questions.length} correct.</p>
+      <button id="restart-btn" aria-label="Restart quiz">Play Again</button>
+    `;
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      score = 0;
+      currentIndex = 0;
+      scoreboard.style.display = 'none';
+      nextBtn.style.display = 'inline-block';
+      renderQuestion();
+      nextBtn.disabled = true;
+      nextBtn.setAttribute('aria-disabled', 'true');
     });
+    scoreboard.querySelector('button').focus();
+  }
 
-    function handleButtonClick(btn) {
-      const value = btn.dataset.value;
-      const action = btn.dataset.action;
-      animateButton(btn);
-      switch (action) {
-        case 'clear':
-          currentInput = '';
-          updateScreen('0');
-          break;
-        case 'back':
-          currentInput = currentInput.slice(0, -1);
-          updateScreen(currentInput || '0');
-          break;
-        case 'equals':
-          calculateResult();
-          break;
-        default:
-          if (value !== undefined) insertValue(value);
-          break;
-      }
+  nextBtn.addEventListener('click', () => {
+    if (userAnswers.length === 0) return; // safety
+
+    if (checkAnswer()) score++;
+
+    currentIndex++;
+
+    if (currentIndex >= questions.length) {
+      showScore();
+    } else {
+      renderQuestion();
     }
+  });
 
-    function insertValue(val) {
-      if (/[+\-*/.%]/.test(val)) {
-        if (!currentInput || /[+\-*/.%]$/.test(currentInput)) return;
-      }
-      if (val === '.') {
-        let lastOperand = getLastOperand(currentInput);
-        if (lastOperand.includes('.')) return;
-        if (!lastOperand) val = '0.';
-      }
-      currentInput += val;
-      updateScreen(currentInput);
-    }
+  renderQuestion();
+})();
+</script>
 
-    function getLastOperand(str) {
-      const m = /([0-9.]+)$/.exec(str);
-      return m ? m[1] : '';
-    }
-
-    function calculateResult() {
-      if (!currentInput) return;
-      try {
-        let res = safeEval(currentInput);
-        if (!isFinite(res)) throw new Error("Math error");
-        updateScreen(res);
-        lastResult = res;
-        currentInput = res.toString();
-      } catch (e) {
-        updateScreen(e.message, true);
-        setTimeout(() => updateScreen(currentInput || '0'), 800);
-      }
-    }
-
-    function animateButton(btn) {
-      btn.style.transform = 'scale(0.94)';
-      btn.style.boxShadow = 'none';
-      setTimeout(() => {
-        btn.style.transform = '';
-        btn.style.boxShadow = '';
-      }, 120);
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
-      const key = e.key;
-      if (/\d/.test(key)) {
-        insertValue(key);
-      } else if ('+-*/.%'.includes(key)) {
-        insertValue(key);
-      } else if (key === 'Enter' || key === '=') {
-        calculateResult();
-      } else if (key === "Backspace") {
-        currentInput = currentInput.slice(0, -1);
-        updateScreen(currentInput || "0");
-      } else if (key === "Escape" || key === "c" || key === "C") {
-        currentInput = "";
-        updateScreen("0");
-      } else if (key === ".") {
-        insertValue(".");
-      }
-      if (calculator.contains(document.activeElement)) {
-        e.preventDefault();
-      }
-    });
-
-    updateScreen('0');
-    calculator.focus();
-  </script>
 </body>
 </html>
